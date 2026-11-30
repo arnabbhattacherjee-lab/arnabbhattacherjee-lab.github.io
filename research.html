@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Bhattacherjee Lab</title>
+<meta name="description" content="Bhattacherjee Lab, Jawaharlal Nehru University: computational molecular biophysics of chromatin, nucleosomes and protein–DNA recognition.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308303a'/%3E%3Cpath d='M9 3c0 7 14 7 14 13S9 22 9 29' fill='none' stroke='%237ee0d2' stroke-width='2.6'/%3E%3Cpath d='M23 3c0 7-14 7-14 13s14 6 14 13' fill='none' stroke='%23ff5b3a' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="research">
+<header class="top" id="top"></header>
+<main>
+<section class="phead band"><canvas class="fibre right" aria-hidden="true"></canvas>
+  <div class="wrap"><h1>Complex genome biophysics</h1><p>We want to know the physical rules that let a two-metre genome fold into a nucleus, and let proteins find, read and remodel the right stretch of DNA in time. Our tools are theory, multiscale simulation and data-driven models, built in close contact with experiments.</p></div>
+</section>
+
+<nav class="band tint" style="padding-block:14px" aria-label="Research themes"><div class="wrap btns" style="margin:0"><a class="btn line" href="#genome">Chromatin architecture</a><a class="btn line" href="#genealogy">Chromatin genealogy</a><a class="btn line" href="#rheology">Chromatin rheology</a><a class="btn line" href="#search">Protein–DNA search</a><a class="btn line" href="#idp">Disordered proteins</a><a class="btn line" href="#methods">Methods</a><a class="btn line" href="#funding">Funding</a></div></nav>
+
+<section class="band" id="genome">
+  <div class="wrap rblock">
+    <div>
+      <h2>Integrative multiscale modelling of chromatin architecture</h2>
+      <p>Chromosomes are long polymers packed into the nucleus in a highly non-random way. Hi-C and Micro-C experiments count how often two pieces of DNA touch, but a contact map is not a structure. We build experimentally informed polymer models that turn contact frequencies into three-dimensional, high-resolution organisation of genomic loci, and we develop new ways to read structure out of the maps themselves.</p>
+      <ul>
+        <li>Polymer models of genomic loci informed by Hi-C/Micro-C data (<i>Nature Communications</i>, 2026)</li>
+        <li>Spectral graph entropy of chromatin, a von Neumann framework for multiscale organisation from Hi-C (<i>J. Phys. Chem. B</i>, 2026)</li>
+        <li>Nucleosome breathing and how pioneer transcription factors such as Sox2 and Oct4 invade nucleosomes (<i>Biophys. J.</i>, 2021, 2022)</li>
+        <li>3D genome connectivity across cellular differentiation (ongoing)</li>
+      </ul>
+    </div>
+    <div class="demo" aria-label="Interactive chromatin polymer model">
+      <div class="stage split">
+        <div><canvas id="poly-canvas"></canvas><span class="cap">Polymer, three domains</span></div>
+        <div><canvas id="map-canvas"></canvas><span class="cap">Contact map, building live</span></div>
+      </div>
+      <div class="ctrl">
+        <label for="poly-tad"><span>Domain stickiness</span><input type="range" id="poly-tad" min="0" max="100" value="60"><output id="poly-tad-o"></output></label>
+        <label style="flex:0 0 auto"><input type="checkbox" id="poly-loop" checked style="width:20px;height:20px;accent-color:#ff4f6d"> Loop anchors</label>
+      </div>
+      <div class="readout"><div><b id="poly-rg">…</b>radius of gyration (bead units)</div><div><b id="poly-ratio">…</b>contacts within vs between domains</div></div>
+      <div class="ctrl"><button class="btn solid" id="poly-play">Pause</button><button class="btn ghost" id="poly-reset">New chain</button></div>
+      <p class="note">Try it: set stickiness to 0 and watch the squares on the map fade. Turn it up and three squares appear along the diagonal, like topologically associating domains in real Hi-C. Loop anchors add bright corner dots. A 60-bead toy, not our research model.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="genealogy">
+  <div class="wrap rblock flip">
+    <div>
+      <h2>Chromatin genealogy</h2>
+      <p>Every cell division copies the genome, but its three-dimensional organisation has to be rebuilt. As stem cells differentiate, domains merge, split and change their contacts; some features are passed down a lineage while others are rewired. Chromatin genealogy follows these changes along cell lineages. We compare contact maps of related cell types, measure how much architecture each lineage inherits, and use physical models to ask which features are heritable and which are remodelled.</p>
+      <ul>
+        <li>Tracking the 3D genome's connectivity across cellular differentiation (Souraj Das, JCTC Best Poster Award, 2026)</li>
+        <li>Graph and entropy measures that compare chromatin organisation between cell states (<i>J. Phys. Chem. B</i>, 2026)</li>
+        <li>From contacts to patterns: quantifying structural changes in Hi-C data (Kavana Priyadarshini K., Best Poster, IBS 2025)</li>
+      </ul>
+    </div>
+    <div class="demo" aria-label="Interactive chromatin genealogy explorer">
+      <div class="stage split">
+        <div><canvas id="gen-tree"></canvas><span class="cap">A cell lineage: tap a cell</span></div>
+        <div><canvas id="gen-map"></canvas><span class="cap" id="gen-cap">Upper: this cell · lower: its parent</span></div>
+      </div>
+      <div class="readout"><div><b id="gen-name">…</b>selected cell</div><div><b id="gen-dom">…</b>domains</div><div><b id="gen-sim">…</b>map similarity to parent</div></div>
+      <div class="ctrl"><button class="btn solid" id="gen-play">Run</button></div>
+      <p class="note">Each cell's contact map is drawn above the diagonal, its parent's below, so inherited domains line up and rewired ones break the symmetry. Press Run to walk down the lineage. The maps are illustrative, generated from a simple domain model, not measured data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rheology">
+  <div class="wrap rblock">
+    <div>
+      <h2>Chromatin rheology</h2>
+      <p>Chromatin behaves like a crowded polymer material. Its loci move subdiffusively, it stretches and relaxes under force, and its mechanical state changes with compaction, tethering to the nuclear envelope and the work of molecular motors. Chromatin rheology asks how these material properties emerge from the fibre, and how they set the timing of encounters between enhancers, promoters and regulatory proteins.</p>
+      <ul>
+        <li>Locus dynamics and viscoelasticity from multiscale polymer simulation</li>
+        <li>Nonlinear dynamical signatures of DNA lesions and collective DNA dynamics (Aruneet Binu, JPCB Best Poster Award, 2026)</li>
+        <li>DNA mechanics under torsion and force (<i>Nucleic Acids Res.</i>, 2022; <i>Front. Mol. Biosci.</i>, 2022; <i>ChemPhysChem</i>, 2026)</li>
+      </ul>
+    </div>
+    <div class="demo" aria-label="Interactive chromatin rheology model">
+      <div class="stage split">
+        <div><canvas id="rh-chain"></canvas><span class="cap">Polymer with a tracked locus</span></div>
+        <div><canvas id="rh-msd"></canvas><span class="cap">Mean squared displacement</span></div>
+      </div>
+      <div class="ctrl">
+        <label for="rh-teth"><span>Tethers to the lamina</span><input type="range" id="rh-teth" min="0" max="16" value="0"><output id="rh-teth-o"></output></label>
+      </div>
+      <div class="readout"><div><b id="rh-alpha">…</b>exponent α, where MSD ∝ t<sup>α</sup></div></div>
+      <div class="ctrl"><button class="btn solid" id="rh-play">Pause</button><button class="btn ghost" id="rh-reset">Restart</button></div>
+      <p class="note">A free particle spreads with α = 1. Loci on a polymer are held back by their neighbours, so they move subdiffusively with α ≈ 0.5, the Rouse result; live-cell tracking of chromatin loci also finds α well below 1. The exponent is averaged over loci in the middle of the chain and settles after a few seconds. Add tethers and the loci become caged: the curve flattens toward a plateau, the signature of an elastic, solid-like response.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="search">
+  <div class="wrap rblock flip">
+    <div>
+      <h2>How proteins find their target on DNA</h2>
+      <p>A transcription factor or repair enzyme must find a site a few base pairs long among millions, in a nucleus crowded with other macromolecules. Proteins speed this up by facilitated diffusion: they alternate between three-dimensional diffusion and one-dimensional sliding, hopping and intersegment transfer along DNA. We use coarse-grained simulation and theory to ask how DNA shape, flexibility, topology and packaging tune that search.</p>
+      <ul>
+        <li>Macromolecular crowding and anomalous diffusion during target search (<i>Soft Matter</i> cover, 2019; <i>Biophys. J.</i>, 2020)</li>
+        <li>DNA supercoiling, nicks and torsion in recognition by Fis and other proteins (<i>Nucleic Acids Res.</i>, 2022; <i>J. Phys. Chem. B</i>, 2024)</li>
+        <li>Shape deformation of DNA binding sites and the speed–specificity trade-off (<i>JACS Au</i>, 2024)</li>
+        <li>Rotation-coupled sliding and DNA mechanics as a readout of protein identity (<i>J. Phys. Chem. B</i> and <i>ChemPhysChem</i>, 2026)</li>
+        <li>Search on nucleosomal DNA and by DNA-repair proteins (<i>J. Phys. Chem. B</i>, 2023; <i>BBA</i>, 2024)</li>
+      </ul>
+    </div>
+    <div class="demo" aria-label="Interactive facilitated diffusion model">
+      <div class="stage"><canvas id="fd-canvas"></canvas><span class="cap">Ten proteins searching for the gold site</span></div>
+      <div class="ctrl">
+        <label for="fd-slide"><span>Time spent sliding</span><input type="range" id="fd-slide" min="0" max="40" value="12"><output id="fd-slide-o"></output></label>
+        <label for="fd-crowd"><span>Crowding</span><input type="range" id="fd-crowd" min="0" max="60" value="20"><output id="fd-crowd-o"></output></label>
+      </div>
+      <div class="readout"><div><b id="fd-time">…</b>mean search time (steps)</div><div><b id="fd-frac">0%</b>of time sliding on DNA</div><div><b id="fd-n">0</b>searches completed</div></div>
+      <div class="ctrl"><button class="btn solid" id="fd-play">Pause</button><button class="btn ghost" id="fd-reset">New cell</button></div>
+      <p class="note">Coral trails are sliding, white trails are free diffusion. Turn sliding off and the search slows; turn it all the way up and proteins waste time re-scanning the same stretch. The fastest search sits in between, the classic result of facilitated diffusion theory. Give it about 30 searches to settle.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="idp">
+  <div class="wrap rblock">
+    <div>
+      <h2>Intrinsically disordered proteins and condensates</h2>
+      <p>Many proteins that matter for gene regulation and disease have no fixed fold. Their flexibility lets them bind several partners, couple folding to binding, and come together into liquid-like condensates or harmful aggregates. We model their conformational ensembles, the crosstalk between their domains, and the drivers of phase separation and aggregation.</p>
+      <ul>
+        <li>Inter-domain crosstalk in human Replication Protein A and its dynamic binding to ssDNA (<i>J. Chem. Inf. Model.</i>, 2020; <i>PLOS One</i>, 2023)</li>
+        <li>Coupled folding and binding with disordered flanks (<i>Biophys. J.</i>, 2012)</li>
+        <li>Aggregation of the apolipoprotein A-I fragment (<i>Protein Science</i>, 2014)</li>
+        <li>Statistical theory of protein sequence design, misfolding and evolvability (2009–2012)</li>
+      </ul>
+    </div>
+    <div class="demo" aria-label="Interactive lattice model of phase separation">
+      <div class="stage"><canvas id="llps-canvas"></canvas><span class="cap">Sticky proteins on a lattice</span></div>
+      <div class="ctrl">
+        <label for="llps-j"><span>Stickiness (ε / kT)</span><input type="range" id="llps-j" min="0" max="100" value="75"><output id="llps-j-o"></output></label>
+        <label for="llps-c"><span>Concentration</span><input type="range" id="llps-c" min="5" max="50" value="22"><output id="llps-c-o"></output></label>
+      </div>
+      <div class="readout"><div><b id="llps-big">…</b>of proteins in the largest droplet</div></div>
+      <div class="ctrl"><button class="btn solid" id="llps-play">Pause</button><button class="btn ghost" id="llps-reset">Mix again</button></div>
+      <p class="note">Each dot is a protein that likes its neighbours. Above about ε/kT = 0.9 the mixture separates into dense droplets (violet) and a dilute phase (pale). Lower the stickiness, as heating would, and the droplets dissolve. A 2D lattice gas, the simplest model of liquid–liquid phase separation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="methods">
+  <div class="wrap grid2">
+    <div>
+      <h2>Methods we build</h2>
+      <p>Biology happens across scales that no single simulation can cover. We write our own models and code to bridge them, and we test them against experiment.</p>
+    </div>
+    <div class="grid2">
+      <div><h3>GPU coarse-grained models</h3><p class="muted">Fast models of DNA, nucleosomes and proteins that reach biologically relevant times and lengths.</p></div>
+      <div><h3>Enhanced sampling</h3><p class="muted">Algorithms such as hybrid Monte Carlo with non-uniform step size to cross free-energy barriers.</p></div>
+      <div><h3>Data-informed polymers</h3><p class="muted">Models constrained by Hi-C and Micro-C, and graph-theoretic measures of chromatin structure.</p></div>
+      <div><h3>Effective force fields and AI</h3><p class="muted">Physics-based and AI-integrated potentials linking sequence, shape and dynamics.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="funding">
+  <div class="wrap grid2">
+    <div><h2>Funding and support</h2><p class="lede">Over ₹14 crore in competitive grants, including a new ~₹12 crore ANRF MAHA AI grant, with international support from the Alexander von Humboldt Foundation and IUSSTF. We collaborate with Dieter Heermann (Heidelberg) and experimental groups at JNU and beyond.</p></div>
+    <ul class="list" id="fund-list"></ul>
+  </div>
+</section>
+</main>
+<footer class="foot band" id="foot"></footer>
+<script src="data/lab.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/demos.js"></script>
+</body>
+</html>

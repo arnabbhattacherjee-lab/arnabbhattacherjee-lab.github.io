@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhattacherjee Lab · JNU</title>
+<meta name="description" content="Bhattacherjee Lab, Jawaharlal Nehru University: computational molecular biophysics of chromatin, nucleosomes and protein–DNA recognition.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308303a'/%3E%3Cpath d='M9 3c0 7 14 7 14 13S9 22 9 29' fill='none' stroke='%237ee0d2' stroke-width='2.6'/%3E%3Cpath d='M23 3c0 7-14 7-14 13s14 6 14 13' fill='none' stroke='%23ff5b3a' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="index">
+<header class="top" id="top"></header>
+<main>
+<section class="hero" aria-label="Introduction">
+  <canvas id="hero-canvas" aria-label="Animation across scales: chromosome territories in a nucleus, a chromatin fibre folding into domains, and proteins searching a DNA double helix"></canvas>
+  <div class="copy">
+    <h1>Complex genome biophysics, from DNA to the nucleus</h1>
+    <p>How do two metres of DNA fold inside a nucleus, pass their architecture from one cell generation to the next, flow and resist like a material, and still let proteins find the right site in time? We answer these questions with integrative multiscale and AI-integrated models, from base pairs to chromosomes.</p>
+    <div class="btns"><a class="btn solid" href="research.html">Explore our research</a><a class="btn ghost" href="join.html">Join the lab</a><button class="btn ghost" id="hero-play" hidden>Run</button></div>
+    <p class="hint">Live models across scales: chromosomes in the nucleus, chromatin folding into domains, and proteins sliding along DNA to a gold target. Drag to rotate. Targets found: <b id="hero-found">0</b></p>
+  </div>
+</section>
+
+<div class="figs" role="list">
+  <div role="listitem"><b id="n-pubs">40+</b><span>peer-reviewed papers</span></div>
+  <div role="listitem"><b>₹14 Cr+</b><span>research funding, including the new ANRF MAHA AI grant</span></div>
+  <div role="listitem"><b id="n-phd">4</b><span>PhDs graduated, now faculty and postdocs worldwide</span></div>
+  <div role="listitem"><b id="n-team">7</b><span>current researchers</span></div>
+  <div role="listitem"><b>2015</b><span>at JNU, New Delhi</span></div>
+</div>
+
+<section class="band" style="padding-bottom:0">
+  <div class="wrap open">
+    <div><h3>Two postdoctoral positions open</h3><p>New ~₹12 crore ANRF MAHA AI grant: join us to build AI-integrated physical models of the genome.</p></div>
+    <a class="btn" href="join.html#postdoc">See the positions</a>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Complex genome biophysics: what we study</h2>
+    <p class="lede">Our main question is how physics organises the genome, across scales and across generations of cells. Each theme below has a small simulation on the research page that you can play with.</p>
+    <div class="grid3 themes" style="margin-top:28px">
+      <a class="theme v" href="research.html#genome">
+        <svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g transform="translate(120 14) rotate(45)"><rect width="66" height="66" fill="#fff"/><rect width="24" height="24" fill="#ff4f6d" opacity=".9"/><rect x="24" y="24" width="22" height="22" fill="#ff4f6d" opacity=".75"/><rect x="46" y="46" width="20" height="20" fill="#ff4f6d" opacity=".9"/><rect y="24" width="24" height="22" fill="#ff4f6d" opacity=".25"/><rect x="24" y="46" width="22" height="20" fill="#ff4f6d" opacity=".25"/></g></svg>
+        <div><h3>Integrative multiscale modelling of chromatin architecture</h3><p>Polymer models informed by Hi-C and Micro-C that rebuild genomic loci in 3D, from nucleosomes to chromosomes.</p></div>
+      </a>
+      <a class="theme v" href="research.html#genealogy">
+        <svg viewBox="0 0 240 120" aria-hidden="true"><path d="M120 30 V52 M120 52 H70 V74 M120 52 H170 V74 M70 74 H45 V92 M70 74 H95 V92" fill="none" stroke="#a0e6ff" stroke-width="2"/><g fill="#fff"><rect x="108" y="12" width="24" height="24" rx="3"/><rect x="58" y="62" width="24" height="24" rx="3"/><rect x="158" y="62" width="24" height="24" rx="3"/><rect x="33" y="88" width="24" height="24" rx="3"/><rect x="83" y="88" width="24" height="24" rx="3"/></g><g fill="#ff4f6d"><rect x="110" y="14" width="10" height="10"/><rect x="120" y="24" width="10" height="10"/><rect x="60" y="64" width="7" height="7"/><rect x="67" y="71" width="13" height="13"/><rect x="160" y="64" width="13" height="13"/><rect x="173" y="77" width="7" height="7"/><rect x="35" y="90" width="20" height="20" opacity=".8"/><rect x="85" y="90" width="6" height="6"/><rect x="91" y="96" width="6" height="6"/><rect x="97" y="102" width="8" height="8"/></g></svg>
+        <div><h3>Chromatin genealogy</h3><p>How 3D genome organisation is inherited, rewired and diversified as cells divide and differentiate.</p></div>
+      </a>
+      <a class="theme v" href="research.html#rheology">
+        <svg viewBox="0 0 240 120" aria-hidden="true"><path d="M30 100 H215 M30 100 V14" stroke="#ffffff" stroke-opacity=".45"/><path d="M34 96 L110 50 L210 26" fill="none" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/><path d="M34 96 L120 30" stroke="#ffffff" stroke-opacity=".5" stroke-dasharray="4 4"/><circle cx="110" cy="50" r="6" fill="#ff4f6d"/></svg>
+        <div><h3>Chromatin rheology</h3><p>Chromatin as a living material: how loci move, how the fibre stores and dissipates stress, and what that means for gene regulation.</p></div>
+      </a>
+      <a class="theme v" href="research.html#search">
+        <svg viewBox="0 0 240 120" aria-hidden="true"><path d="M0 70 C50 40 90 100 140 66 S200 50 240 60" fill="none" stroke="#3ff0d2" stroke-width="5"/><path d="M100 26 l8 10 l-10 8 l12 8" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="118" cy="68" r="12" fill="#ff4f6d"/><rect x="170" y="54" width="16" height="10" rx="2" fill="#ffc83d"/></svg>
+        <div><h3>How proteins find their site on DNA</h3><p>Facilitated diffusion, sliding and hopping in crowded nuclei, shaped by DNA mechanics, supercoiling and nucleosomes.</p></div>
+      </a>
+      <a class="theme v" href="research.html#idp">
+        <svg viewBox="0 0 240 120" aria-hidden="true"><g fill="#a78bff"><circle cx="114" cy="60" r="7"/><circle cx="128" cy="60" r="7"/><circle cx="121" cy="48" r="7"/><circle cx="107" cy="48" r="7"/><circle cx="135" cy="48" r="7"/><circle cx="121" cy="72" r="7"/><circle cx="107" cy="72" r="7"/><circle cx="135" cy="72" r="7"/><circle cx="100" cy="60" r="7"/><circle cx="142" cy="60" r="7"/></g><g fill="#ffd3dc"><circle cx="40" cy="24" r="6"/><circle cx="200" cy="96" r="6"/><circle cx="196" cy="26" r="6"/><circle cx="44" cy="98" r="6"/></g></svg>
+        <div><h3>Disordered proteins and condensates</h3><p>Conformations, domain crosstalk and phase separation of intrinsically disordered proteins that act on chromatin.</p></div>
+      </a>
+      <a class="theme v" href="research.html#methods">
+        <svg viewBox="0 0 240 120" aria-hidden="true"><path d="M20 40 C50 40 56 96 84 96 S112 58 126 66 S150 104 172 104 S206 34 222 28" fill="none" stroke="#ffc83d" stroke-width="4"/><circle cx="84" cy="91" r="7" fill="#ff4f6d"/></svg>
+        <div><h3>Methods: GPU models, sampling and AI</h3><p>Coarse-grained GPU simulation, enhanced sampling, effective force fields and AI-integrated models that link theory to experiment.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band deep">
+  <div class="wrap grid2" style="align-items:center">
+    <div>
+      <h2>Featured: genomic loci at high resolution</h2>
+      <p class="muted">Rahul Mittal, Dieter Heermann and Arnab Bhattacherjee, <i>Nature Communications</i> 17, 2338 (2026).</p>
+      <p>An experimentally informed polymer model reveals the high-resolution organisation of genomic loci, connecting contact data to the physical structure of chromatin.</p>
+      <div class="btns"><a class="btn solid" href="research.html#genome">Try the polymer model</a><a class="btn ghost" href="publications.html#genome">All genome papers</a></div>
+    </div>
+    <div class="demo" aria-hidden="true" style="background:transparent;padding:0"><div class="stage" style="height:300px"><canvas class="fibre"></canvas></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid2">
+    <div><h2>Recent papers</h2><div id="home-pubs"></div><p style="margin-top:16px"><a class="btn line" href="publications.html">All publications</a></p></div>
+    <div><h2>News</h2><ul class="list" id="home-news"></ul><p style="margin-top:16px"><a class="btn line" href="news.html">All news</a></p></div>
+  </div>
+</section>
+
+<section class="band warm">
+  <div class="wrap grid2" style="align-items:center">
+    <div><h2>Curious about the physics of life?</h2><p class="lede">We welcome PhD students, postdocs and summer interns from physics, chemistry, biology and computer science who want to model living matter.</p></div>
+    <div class="btns" style="justify-content:flex-start"><a class="btn solid" href="join.html">See openings</a><a class="btn line" href="people.html">Meet the team</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot band" id="foot"></footer>
+<script src="data/lab.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/demos.js"></script>
+</body>
+</html>
