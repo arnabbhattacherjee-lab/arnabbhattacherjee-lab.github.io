@@ -677,4 +677,69 @@ if (mmc && mec) {
   $("me-new").addEventListener("click", () => { newTarget(); ens = []; $("me-it").textContent = 0; $("me-r").textContent = conv[0].toFixed(3); sMaps.redraw(); });
   sync(); $("me-r").textContent = conv[0].toFixed(3);
 }
+
+/* ============ 9. HOME HERO: a neural network generating a folding chromatin fibre ============ */
+const aih = document.getElementById("ai-hero");
+if (aih) {
+  const LAY = [4, 6, 6, 5], COL = ["#5ff2d6", "#f0436a", "#a78bff", "#ffc83d"];
+  const N = 84, D = i => Math.floor(i / 21);
+  let X = [], f = 0, rot = 0, drag = null, sc = 0;
+  const init = () => { X = []; let a = [0, 0, 0]; for (let i = 0; i < N; i++) { X.push(a.slice()); const u = Math.random() * 6.28, v = Math.acos(2 * Math.random() - 1) * .6; a = [a[0] + Math.cos(v), a[1] + Math.sin(v) * Math.cos(u), a[2] + Math.sin(v) * Math.sin(u)]; } };
+  const F = Array.from({ length: N }, () => [0, 0, 0]);
+  const step = eps => {
+    for (const q of F) q[0] = q[1] = q[2] = 0;
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+      const d0 = X[j][0] - X[i][0], d1 = X[j][1] - X[i][1], d2 = X[j][2] - X[i][2], r = Math.sqrt(d0 * d0 + d1 * d1 + d2 * d2) || 1e-6;
+      let k = 0;
+      if (j === i + 1) k += 60 * (r - 1);
+      if (r < 1) k -= 40 * (1 - r);
+      else if (j > i + 2 && r < 2.4 && D(i) === D(j)) k += eps * 3 * (2.4 - r) * (r - 1) / 1.4;
+      F[i][0] += k * d0 / r; F[i][1] += k * d1 / r; F[i][2] += k * d2 / r; F[j][0] -= k * d0 / r; F[j][1] -= k * d1 / r; F[j][2] -= k * d2 / r;
+    }
+    for (let i = 0; i < N; i++) for (let k = 0; k < 3; k++) X[i][k] += Math.max(-.3, Math.min(.3, F[i][k] * .006)) + .055 * gauss();
+  };
+  init(); for (let k = 0; k < 2200; k++) step(1.7); f = 500;
+  const pulses = [];
+  const st = stage(aih, (st, still) => {
+    const { ctx, W, H } = st, wide = W > 520;
+    /* network on the left (or top on phones), fibre on the right (or bottom) */
+    const net = wide ? { x0: W * .06, x1: W * .44, y0: H * .16, y1: H * .84 } : { x0: W * .08, x1: W * .92, y0: H * .05, y1: H * .38 };
+    const fib = wide ? { cx: W * .74, cy: H * .5, s: Math.min(W * .26, H * .42) } : { cx: W * .5, cy: H * .72, s: Math.min(W * .4, H * .25) };
+    const nodes = LAY.map((n, l) => Array.from({ length: n }, (_, k) => wide
+      ? [net.x0 + (net.x1 - net.x0) * l / (LAY.length - 1), net.y0 + (net.y1 - net.y0) * (k + .5) / n]
+      : [net.x0 + (net.x1 - net.x0) * (k + .5) / n, net.y0 + (net.y1 - net.y0) * l / (LAY.length - 1)]));
+    if (!still) {
+      f++; const cyc = f % 1400, eps = cyc < 450 ? 1.7 * cyc / 450 : cyc < 1100 ? 1.7 : 0;
+      for (let k = 0; k < 8; k++) step(eps);
+      if (!drag) rot += .005;
+      if (Math.random() < .35) { const l = Math.random() * (LAY.length - 1) | 0; pulses.push({ l, a: Math.random() * LAY[l] | 0, b: Math.random() * LAY[l + 1] | 0, t: 0 }); }
+      for (const p of pulses) p.t += .03;
+      while (pulses.length && pulses[0].t > 1) pulses.shift();
+    }
+    ctx.clearRect(0, 0, W, H);
+    /* soft glow behind the network */
+    const gx = (net.x0 + net.x1) / 2, gy = (net.y0 + net.y1) / 2, gr = ctx.createRadialGradient(gx, gy, 10, gx, gy, Math.min(W, H) * .42);
+    gr.addColorStop(0, "rgba(167,139,255,.22)"); gr.addColorStop(1, "rgba(167,139,255,0)"); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(gx, gy, Math.min(W, H) * .42, 0, 7); ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = "rgba(170,210,255,.18)";
+    for (let l = 0; l < LAY.length - 1; l++) for (const a of nodes[l]) for (const b of nodes[l + 1]) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    for (const p of pulses) { const a = nodes[p.l][p.a], b = nodes[p.l + 1][p.b], x = a[0] + (b[0] - a[0]) * p.t, y = a[1] + (b[1] - a[1]) * p.t; ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fillStyle = `rgba(255,200,61,${1 - p.t * .6})`; ctx.fill(); }
+    nodes.forEach((layer, l) => layer.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fillStyle = l === LAY.length - 1 ? "#5ff2d6" : "#e8e2ff"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(167,139,255,.9)"; ctx.stroke(); }));
+    /* the fibre */
+    let cx = 0, cy = 0, cz = 0; for (const p of X) { cx += p[0]; cy += p[1]; cz += p[2]; } cx /= N; cy /= N; cz /= N;
+    let rg = 0; for (const p of X) rg += (p[0] - cx) ** 2 + (p[1] - cy) ** 2 + (p[2] - cz) ** 2; rg = Math.sqrt(rg / N);
+    const tsc = fib.s / (rg * 1.15 + 1); sc = sc ? sc + (tsc - sc) * .03 : tsc;
+    const cr = Math.cos(rot), sr = Math.sin(rot);
+    const P = X.map((p, i) => { const x = p[0] - cx, z = p[2] - cz; return { x: fib.cx + (x * cr - z * sr) * sc, y: fib.cy + (p[1] - cy) * sc, z: x * sr + z * cr, i }; });
+    /* output nodes feed the structure */
+    ctx.setLineDash([3, 6]); ctx.lineWidth = 1.2;
+    nodes[LAY.length - 1].forEach(([x, y], k) => { const t = P[Math.floor((k + .5) / LAY[LAY.length - 1] * N)]; ctx.strokeStyle = COL[D(t.i)] + "88"; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(t.x, t.y); ctx.stroke(); });
+    ctx.setLineDash([]);
+    ctx.lineCap = "round"; ctx.lineWidth = Math.max(2, sc * .26);
+    for (let i = 0; i < N - 1; i++) { ctx.strokeStyle = COL[D(i)] + "99"; ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[i + 1].x, P[i + 1].y); ctx.stroke(); }
+    [...P].sort((a, b) => a.z - b.z).forEach(p => { const r = Math.max(3.5, sc * .44) * (1 + p.z / (rg * 3 + 4)); ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fillStyle = COL[D(p.i)]; ctx.fill(); ctx.beginPath(); ctx.arc(p.x - r * .3, p.y - r * .32, r * .36, 0, 7); ctx.fillStyle = "rgba(255,255,255,.45)"; ctx.fill(); });
+  });
+  aih.addEventListener("pointerdown", e => { drag = e.clientX; aih.setPointerCapture(e.pointerId); });
+  aih.addEventListener("pointermove", e => { if (drag !== null) { rot += (e.clientX - drag) * .01; drag = e.clientX; if (!st.running) st.redraw(); } });
+  aih.addEventListener("pointerup", () => drag = null);
+}
 }

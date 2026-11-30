@@ -13,17 +13,18 @@
 <body data-page="index">
 <header class="top" id="top"></header>
 <main>
-<section class="band">
-  <div class="wrap hero">
-    <div>
-      <p class="kicker">Bhattacherjee Lab · Jawaharlal Nehru University</p>
-      <h1>Physics and AI for the 3D genome</h1>
-      <p class="lede">We study complex genome biophysics: how two metres of DNA fold inside a nucleus, how that architecture is inherited and remodelled, how it flows and resists like a material, and how proteins find their targets on it. We combine multiscale polymer physics with physics-aware generative AI, from base pairs to chromosomes.</p>
-      <div class="btns"><a class="btn solid" href="research.html">Our research</a><a class="btn line" href="join.html">Join us</a></div>
+<section class="welcome">
+  <div class="wrap">
+    <div class="wtext">
+      <p class="kicker">Computational genome biophysics · Jawaharlal Nehru University</p>
+      <h1>Welcome to the Bhattacherjee Group</h1>
+      <p>We build AI-driven, physics-based simulation tools to understand how the genome folds in three dimensions, and how that folding decides what a cell becomes.</p>
+      <p>By joining statistical physics, polymer theory and molecular simulation with machine learning and generative AI, we create models that connect the chemistry of DNA and proteins to the architecture of whole chromosomes. They let us simulate chromatin at scale, read the links between sequence, structure and function in the genome, and ask how changes in genome folding lead to disease.</p>
+      <div class="btns"><a class="btn coral" href="research.html">Our research</a><a class="btn ghost" href="join.html">Join us</a></div>
     </div>
-    <figure class="scene">
-      <div class="box"><canvas id="hero-canvas" aria-label="Animation across scales: chromosome territories in a nucleus, a chromatin fibre folding into domains, and proteins searching a DNA double helix"></canvas></div>
-      <figcaption>Live models across scales. Drag to rotate. Targets found: <b id="hero-found">0</b> <button class="btn ghost" id="hero-play" hidden style="min-height:34px;padding:0 12px;margin-left:8px">Run</button></figcaption>
+    <figure class="wfig">
+      <canvas id="ai-hero" aria-label="Animation: a neural network whose outputs generate a chromatin fibre folding into coloured domains"></canvas>
+      <figcaption>Machine learning meets polymer physics: a network generates a 3D chromatin fibre that folds into domains. Drag to rotate.</figcaption>
     </figure>
   </div>
 </section>
@@ -40,21 +41,35 @@
     <h2>How we work</h2>
     <div class="pillars" style="margin-top:20px">
       <div class="pillar"><h3>Physics</h3><p>Multiscale polymer and coarse-grained models of chromatin, nucleosomes and protein–DNA complexes, from base-pair mechanics to whole chromosomes, accelerated on GPUs.</p></div>
-      <div class="pillar"><h3>AI</h3><p>Physics-aware machine learning: neural surrogates that infer interaction landscapes from contact maps, and energy-guided generative models that produce physically valid 3D ensembles.</p></div>
-      <div class="pillar"><h3>Data and experiment</h3><p>Hi-C, Micro-C and multi-omics constrain every model, and collaborators test our predictions with CRISPR perturbations and imaging.</p></div>
+      <div class="pillar"><h3>AI</h3><p>Machine learning and generative AI, trained on physical simulations and genomics data, that infer and generate 3D chromatin structures quickly while respecting polymer physics.</p></div>
+      <div class="pillar"><h3>Data and experiment</h3><p>Hi-C, Micro-C and other genomics data constrain every model, and we work with experimental collaborators to test our predictions.</p></div>
     </div>
   </div>
 </section>
 
 
+<section class="band tint">
+  <div class="wrap hero">
+    <div>
+      <h2>From DNA to the nucleus</h2>
+      <p class="lede">Two metres of DNA fit into a nucleus about ten micrometres across. Our models follow it across scales: chromosomes in their territories, chromatin folding into domains, and proteins sliding along the double helix to find their targets.</p>
+      <div class="btns"><a class="btn solid" href="research.html#genome">Explore the models</a></div>
+    </div>
+    <figure class="scene">
+      <div class="box"><canvas id="hero-canvas" aria-label="Animation across scales: chromosome territories in a nucleus, a chromatin fibre folding into domains, and proteins searching a DNA double helix"></canvas></div>
+      <figcaption>Live models across scales. Drag to rotate. Targets found: <b id="hero-found">0</b></figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
     <h2>Research themes</h2>
-    <p class="lede">Each theme has a small simulation on the research page that you can run in your browser.</p>
+    <p class="lede">Most themes have a small simulation on the research page that you can run in your browser.</p>
     <div class="grid3" style="margin-top:26px">
       <a class="theme" href="research.html#genome">
         <svg viewBox="0 0 240 150" aria-hidden="true"><g transform="translate(120 22) rotate(45)"><rect width="76" height="76" fill="#fff"/><rect width="28" height="28" fill="#f0436a" opacity=".9"/><rect x="28" y="28" width="26" height="26" fill="#f0436a" opacity=".75"/><rect x="54" y="54" width="22" height="22" fill="#f0436a" opacity=".9"/><rect y="28" width="28" height="26" fill="#f0436a" opacity=".25"/><rect x="28" y="54" width="26" height="22" fill="#f0436a" opacity=".25"/></g></svg>
-        <div><h3>Integrative multiscale modelling of chromatin architecture</h3><p>Polymer models informed by Hi-C and Micro-C that rebuild genomic loci in 3D, from nucleosomes to chromosomes.</p></div>
+        <div><h3>Integrative multiscale modelling of chromatin architecture through generative AI</h3><p>Polymer models informed by Hi-C and Micro-C that rebuild genomic loci in 3D, from nucleosomes to chromosomes.</p></div>
       </a>
       <a class="theme ai-card" href="research.html#ai">
         <svg viewBox="0 0 240 150" aria-hidden="true"><rect x="30" y="35" width="70" height="70" fill="#fff"/><g fill="#f0436a"><rect x="30" y="35" width="26" height="26"/><rect x="56" y="61" width="22" height="22" opacity=".8"/><rect x="78" y="83" width="22" height="22"/></g><path d="M108 70 h22" stroke="#ffc83d" stroke-width="3"/><path d="M124 62 l8 8 -8 8" fill="none" stroke="#ffc83d" stroke-width="3"/><path d="M146 92c10-30 30-40 40-20s20 10 30-16" fill="none" stroke="#5ff2d6" stroke-width="4" stroke-linecap="round"/><g fill="#5ff2d6"><circle cx="146" cy="92" r="5"/><circle cx="176" cy="66" r="5"/><circle cx="216" cy="56" r="5"/></g></svg>
@@ -80,7 +95,7 @@
   </div>
 </section>
 
-<section class="band tint">
+<section class="band">
   <div class="wrap grid2">
     <div><h2>Recent papers</h2><div id="home-pubs"></div><p style="margin-top:16px"><a class="btn line" href="publications.html">All publications</a></p></div>
     <div><h2>News</h2><ul class="list" id="home-news"></ul><p style="margin-top:16px"><a class="btn line" href="news.html">All news</a></p></div>

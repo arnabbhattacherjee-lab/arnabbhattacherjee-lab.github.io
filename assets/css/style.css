@@ -264,3 +264,15 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 @media(max-width:720px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* welcome hero: big statement + AI-meets-genome figure, side by side (stacked on phones) */
+.welcome{background:radial-gradient(90% 120% at 80% 30%,#1d3f8f 0%,#0d2350 45%,#081530 100%);color:#e6efff;padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.welcome .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.welcome h1{color:#fff;font-size:clamp(38px,5vw,66px);line-height:1.03;margin-bottom:.4em}
+.welcome .kicker{color:#ffc83d}
+.welcome p{color:#c9d8f2;font-size:17px}
+.welcome .wtext>p:nth-of-type(2){font-size:clamp(18px,1.6vw,21px);color:#eef3ff}
+.wfig{position:relative}
+.wfig canvas{display:block;width:100%;aspect-ratio:1.15;cursor:grab;touch-action:pan-y}
+.wfig figcaption{font-size:13.5px;color:#9fb6dc;margin-top:6px}
+@media(max-width:900px){.welcome .wrap{grid-template-columns:minmax(0,1fr)}.wfig{order:-1}.wfig canvas{aspect-ratio:1}}
