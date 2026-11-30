@@ -17,7 +17,7 @@ Almost everything lives in **`data/lab.js`**:
 | Grants | `funding` |
 | Gallery photos | `data/gallery.js` (images go in `assets/img/gallery/`) |
 
-Page text (research descriptions, LifeTwin-AI page, join-us text) is in the matching `.html` file.
+Page text (research descriptions, join-us text) is in the matching `.html` file.
 
 ### Add a gallery photo
 1. Upload the image to `assets/img/gallery/` (GitHub: Add file → Upload files).
@@ -40,7 +40,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 ## Files
 
 ```
-index.html  research.html  ai.html  publications.html  people.html  news.html  gallery.html  join.html
+index.html  research.html  publications.html  people.html  news.html  gallery.html  join.html
 data/lab.js            content
 data/gallery.js        gallery photos and captions
 assets/css/style.css   design

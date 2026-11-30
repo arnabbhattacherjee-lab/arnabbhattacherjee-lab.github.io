@@ -11,10 +11,10 @@ const helixMark = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3c0 7
 const avatarHelix = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C25 40 45 100 70 60 S100 30 100 30" fill="none" stroke="#3ff0d2" stroke-width="1.5"/><path d="M0 40 C25 80 45 10 70 50 S100 80 100 80" fill="none" stroke="#ff4f6d" stroke-width="1.5"/></svg>`;
 
 /* header */
-const nav = [["index.html","Home"],["research.html","Research"],["ai.html","LifeTwin-AI"],["publications.html","Publications"],["people.html","People"],["news.html","News"],["gallery.html","Gallery"],["join.html","Join us"]];
+const nav = [["index.html","Home"],["research.html","Research"],["publications.html","Publications"],["people.html","People"],["news.html","News"],["gallery.html","Gallery"],["join.html","Join us"]];
 const top = document.getElementById("top");
 if (top) top.innerHTML = `<div class="wrap"><a class="brand" href="index.html">${helixMark}<span>${esc(L.site.name)}<small>${esc(L.site.tagline)}</small></span></a>
-<nav class="nav" aria-label="Main">${nav.map(([h,t]) => `<a href="${h}"${h.startsWith(page) ? ' aria-current="page"' : ""}${h==="join.html" ? ' class="cta"' : h==="ai.html" ? ' class="ai"' : ""}>${t}</a>`).join("")}</nav></div>`;
+<nav class="nav" aria-label="Main">${nav.map(([h,t]) => `<a href="${h}"${h.startsWith(page) ? ' aria-current="page"' : ""}${h==="join.html" ? ' class="cta"' : ""}>${t}</a>`).join("")}</nav></div>`;
 
 /* footer */
 const foot = document.getElementById("foot");

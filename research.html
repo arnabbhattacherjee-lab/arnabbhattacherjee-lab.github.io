@@ -17,12 +17,12 @@
   <div class="wrap"><h1>Complex genome biophysics</h1><p>We want to know the physical rules that let a two-metre genome fold into a nucleus, and let proteins find, read and remodel the right stretch of DNA in time. Our tools are theory, multiscale simulation and physics-aware AI, built in close contact with experiments.</p></div>
 </section>
 
-<nav class="band tint" style="padding-block:14px" aria-label="Research themes"><div class="wrap btns" style="margin:0"><a class="btn line" href="#genome">Chromatin architecture</a><a class="btn line" href="#ai">Physics-aware AI</a><a class="btn line" href="#genealogy">Chromatin genealogy</a><a class="btn line" href="#rheology">Chromatin rheology</a><a class="btn line" href="#search">Protein–DNA search</a><a class="btn line" href="#idp">Disordered proteins</a><a class="btn line" href="#methods">Methods</a><a class="btn line" href="#funding">Funding</a></div></nav>
+<nav class="band tint" style="padding-block:14px" aria-label="Research themes"><div class="wrap btns" style="margin:0"><a class="btn line" href="#genome">Chromatin architecture and generative AI</a><a class="btn line" href="#ai">Machine learning and physics</a><a class="btn line" href="#genealogy">Chromatin genealogy</a><a class="btn line" href="#rheology">Chromatin rheology</a><a class="btn line" href="#search">Protein–DNA search</a><a class="btn line" href="#idp">Disordered proteins</a><a class="btn line" href="#methods">Methods</a><a class="btn line" href="#funding">Funding</a></div></nav>
 
 <section class="band" id="genome">
   <div class="wrap rblock">
     <div>
-      <h2>Integrative multiscale modelling of chromatin architecture</h2>
+      <h2>Integrative multiscale modelling of chromatin architecture through generative AI</h2>
       <p>Chromosomes are long polymers packed into the nucleus in a highly non-random way. Hi-C and Micro-C experiments count how often two pieces of DNA touch, but a contact map is not a structure. We build experimentally informed polymer models that turn contact frequencies into three-dimensional, high-resolution organisation of genomic loci, and we develop new ways to read structure out of the maps themselves.</p>
       <ul>
         <li>Polymer models of genomic loci informed by Hi-C/Micro-C data (<i>Nature Communications</i>, 2026)</li>
@@ -47,26 +47,30 @@
   </div>
 </section>
 
-<section class="band deep" id="ai">
-  <div class="wrap grid2">
+<section class="band tint" id="ai">
+  <div class="wrap rblock flip">
     <div>
-      <p class="kicker" style="color:#ffc83d">LifeTwin-AI · ANRF MAHA AI</p>
-      <h2>Physics-aware AI for the 3D genome</h2>
-      <p>AI is now part of every project in the lab. Our maximum-entropy polymer models recover the 3D ensembles and interaction landscapes behind Hi-C and Micro-C maps, but each new region costs hours of simulation. We train neural surrogates that learn this inverse problem once, and energy-guided generative models that produce 3D structures obeying polymer physics. Together they form LifeTwin-AI, a digital twin of chromatin for predicting how mutations rewire genome folding in disease.</p>
-      <div class="btns"><a class="btn coral" href="ai.html">LifeTwin-AI and an interactive MaxEnt demo</a></div>
+      <h2>Machine learning meets polymer physics</h2>
+      <p>AI is now part of every project in the lab. A Hi-C or Micro-C map records how often two pieces of DNA touch, averaged over millions of cells; it is a statistic, not a structure. Maximum-entropy (MaxEnt) polymer models recover the least-biased 3D ensemble and the effective interactions behind such a map, but each new region traditionally needs hours of iterative simulation.</p>
+      <p>We combine these physical models with machine learning: models that learn the inverse problem from many examples, and generative AI that produces 3D chromatin structures consistent with both the data and polymer physics. The goal is fast, physically trustworthy predictions of how genome folding changes between cell types and in disease.</p>
+      <p>The demo shows the inverse problem at the heart of this work. A hidden set of interactions folds a small polymer; MaxEnt inference recovers them from the contact map alone and then samples 3D structures consistent with it.</p>
     </div>
-    <ul class="list" style="align-self:center">
-      <li><span class="date" style="color:#b9d6ee">Physics</span><div>Nucleosome-resolution MaxEnt ensembles fitted to Micro-C</div></li>
-      <li><span class="date" style="color:#b9d6ee">Inference</span><div>Neural operators that predict interaction landscapes from contact maps</div></li>
-      <li><span class="date" style="color:#b9d6ee">Generation</span><div>Energy-guided diffusion models for 3D chromatin ensembles</div></li>
-      <li><span class="date" style="color:#b9d6ee">Amortized</span><div>Amortized MaxEnt inference across loci (manuscript in preparation)</div></li>
-      <li><span class="date" style="color:#b9d6ee">Disease</span><div>In-silico perturbations of cancer mutations, tested by CRISPR with NCBS</div></li>
-    </ul>
+    <div class="demo" aria-label="Interactive maximum-entropy inference">
+      <div class="stage" style="height:auto;display:grid;gap:8px;background:none">
+        <div style="position:relative;height:240px;background:#083b5e;border-radius:12px;overflow:hidden"><canvas id="me-maps"></canvas><span class="cap">Inverse problem</span></div>
+        <div style="position:relative;height:260px;background:#083b5e;border-radius:12px;overflow:hidden"><canvas id="me-ens"></canvas><span class="cap">Structures sampled from the fitted ensemble</span></div>
+      </div>
+      <div class="readout"><div><b id="me-it">0</b>fitting iterations</div><div><b id="me-r">…</b>map agreement (observed/expected correlation)</div></div>
+      <div class="ctrl"><button class="btn solid" id="me-play">Run</button><button class="btn ghost" id="me-reset">Fit again</button><button class="btn ghost" id="me-new">New target</button></div>
+      <p class="note">Contact probabilities are exact Gaussian averages. Couplings are updated by gradient steps on the MaxEnt objective. A small teaching model, not our research code.</p>
+    </div>
+  
+    </div>
   </div>
 </section>
 
-<section class="band tint" id="genealogy">
-  <div class="wrap rblock flip">
+<section class="band" id="genealogy">
+  <div class="wrap rblock">
     <div>
       <h2>Chromatin genealogy</h2>
       <p>Every cell division copies the genome, but its three-dimensional organisation has to be rebuilt. As stem cells differentiate, domains merge, split and change their contacts; some features are passed down a lineage while others are rewired. Chromatin genealogy follows these changes along cell lineages. We compare contact maps of related cell types, measure how much architecture each lineage inherits, and use physical models to ask which features are heritable and which are remodelled.</p>
@@ -88,8 +92,8 @@
   </div>
 </section>
 
-<section class="band" id="rheology">
-  <div class="wrap rblock">
+<section class="band tint" id="rheology">
+  <div class="wrap rblock flip">
     <div>
       <h2>Chromatin rheology</h2>
       <p>Chromatin behaves like a crowded polymer material. Its loci move subdiffusively, it stretches and relaxes under force, and its mechanical state changes with compaction, tethering to the nuclear envelope and the work of molecular motors. Chromatin rheology asks how these material properties emerge from the fibre, and how they set the timing of encounters between enhancers, promoters and regulatory proteins.</p>
@@ -114,7 +118,7 @@
   </div>
 </section>
 
-<section class="band tint" id="search">
+<section class="band" id="search">
   <div class="wrap rblock flip">
     <div>
       <h2>How proteins find their target on DNA</h2>
@@ -140,7 +144,7 @@
   </div>
 </section>
 
-<section class="band" id="idp">
+<section class="band tint" id="idp">
   <div class="wrap rblock">
     <div>
       <h2>Intrinsically disordered proteins and condensates</h2>
