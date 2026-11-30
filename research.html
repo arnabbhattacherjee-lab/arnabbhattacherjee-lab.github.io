@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research · Bhattacherjee Lab</title>
-<meta name="description" content="Bhattacherjee Lab, Jawaharlal Nehru University: computational molecular biophysics of chromatin, nucleosomes and protein–DNA recognition.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308303a'/%3E%3Cpath d='M9 3c0 7 14 7 14 13S9 22 9 29' fill='none' stroke='%237ee0d2' stroke-width='2.6'/%3E%3Cpath d='M23 3c0 7-14 7-14 13s14 6 14 13' fill='none' stroke='%23ff5b3a' stroke-width='2.6'/%3E%3C/svg%3E">
+<meta name="description" content="Bhattacherjee Lab, Jawaharlal Nehru University: complex genome biophysics with multiscale physics and physics-aware AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a3a66'/%3E%3Cpath d='M9 3c0 7 14 7 14 13S9 22 9 29' fill='none' stroke='%2319c3a6' stroke-width='2.6'/%3E%3Cpath d='M23 3c0 7-14 7-14 13s14 6 14 13' fill='none' stroke='%23f0436a' stroke-width='2.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -14,10 +14,10 @@
 <header class="top" id="top"></header>
 <main>
 <section class="phead band"><canvas class="fibre right" aria-hidden="true"></canvas>
-  <div class="wrap"><h1>Complex genome biophysics</h1><p>We want to know the physical rules that let a two-metre genome fold into a nucleus, and let proteins find, read and remodel the right stretch of DNA in time. Our tools are theory, multiscale simulation and data-driven models, built in close contact with experiments.</p></div>
+  <div class="wrap"><h1>Complex genome biophysics</h1><p>We want to know the physical rules that let a two-metre genome fold into a nucleus, and let proteins find, read and remodel the right stretch of DNA in time. Our tools are theory, multiscale simulation and physics-aware AI, built in close contact with experiments.</p></div>
 </section>
 
-<nav class="band tint" style="padding-block:14px" aria-label="Research themes"><div class="wrap btns" style="margin:0"><a class="btn line" href="#genome">Chromatin architecture</a><a class="btn line" href="#genealogy">Chromatin genealogy</a><a class="btn line" href="#rheology">Chromatin rheology</a><a class="btn line" href="#search">Protein–DNA search</a><a class="btn line" href="#idp">Disordered proteins</a><a class="btn line" href="#methods">Methods</a><a class="btn line" href="#funding">Funding</a></div></nav>
+<nav class="band tint" style="padding-block:14px" aria-label="Research themes"><div class="wrap btns" style="margin:0"><a class="btn line" href="#genome">Chromatin architecture</a><a class="btn line" href="#ai">Physics-aware AI</a><a class="btn line" href="#genealogy">Chromatin genealogy</a><a class="btn line" href="#rheology">Chromatin rheology</a><a class="btn line" href="#search">Protein–DNA search</a><a class="btn line" href="#idp">Disordered proteins</a><a class="btn line" href="#methods">Methods</a><a class="btn line" href="#funding">Funding</a></div></nav>
 
 <section class="band" id="genome">
   <div class="wrap rblock">
@@ -44,6 +44,24 @@
       <div class="ctrl"><button class="btn solid" id="poly-play">Pause</button><button class="btn ghost" id="poly-reset">New chain</button></div>
       <p class="note">Try it: set stickiness to 0 and watch the squares on the map fade. Turn it up and three squares appear along the diagonal, like topologically associating domains in real Hi-C. Loop anchors add bright corner dots. A 60-bead toy, not our research model.</p>
     </div>
+  </div>
+</section>
+
+<section class="band deep" id="ai">
+  <div class="wrap grid2">
+    <div>
+      <p class="kicker" style="color:#ffc83d">LifeTwin-AI · ANRF MAHA AI</p>
+      <h2>Physics-aware AI for the 3D genome</h2>
+      <p>AI is now part of every project in the lab. Our maximum-entropy polymer models recover the 3D ensembles and interaction landscapes behind Hi-C and Micro-C maps, but each new region costs hours of simulation. We train neural surrogates that learn this inverse problem once, and energy-guided generative models that produce 3D structures obeying polymer physics. Together they form LifeTwin-AI, a digital twin of chromatin for predicting how mutations rewire genome folding in disease.</p>
+      <div class="btns"><a class="btn coral" href="ai.html">LifeTwin-AI and an interactive MaxEnt demo</a></div>
+    </div>
+    <ul class="list" style="align-self:center">
+      <li><span class="date" style="color:#b9d6ee">Physics</span><div>Nucleosome-resolution MaxEnt ensembles fitted to Micro-C</div></li>
+      <li><span class="date" style="color:#b9d6ee">Inference</span><div>Neural operators that predict interaction landscapes from contact maps</div></li>
+      <li><span class="date" style="color:#b9d6ee">Generation</span><div>Energy-guided diffusion models for 3D chromatin ensembles</div></li>
+      <li><span class="date" style="color:#b9d6ee">Amortized</span><div>Amortized MaxEnt inference across loci (manuscript in preparation)</div></li>
+      <li><span class="date" style="color:#b9d6ee">Disease</span><div>In-silico perturbations of cancer mutations, tested by CRISPR with NCBS</div></li>
+    </ul>
   </div>
 </section>
 

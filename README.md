@@ -15,8 +15,14 @@ Almost everything lives in **`data/lab.js`**:
 | News | `news` (sorted by date automatically) |
 | Publications | `pubs` (add `doi:` to link straight to the paper; `tags:` drive the filters) |
 | Grants | `funding` |
+| Gallery photos | `data/gallery.js` (images go in `assets/img/gallery/`) |
 
-Page text (research descriptions, join-us text) is in the matching `.html` file.
+Page text (research descriptions, LifeTwin-AI page, join-us text) is in the matching `.html` file.
+
+### Add a gallery photo
+1. Upload the image to `assets/img/gallery/` (GitHub: Add file → Upload files).
+2. In `data/gallery.js`, set `src` on a placeholder line or add a new line:
+   `{ src: "assets/img/gallery/retreat-2026.jpg", caption: "Lab retreat", date: "2026-12" },`
 Photos go in `assets/img/people/` (square, about 600×600 px, JPG).
 
 ## Preview locally
@@ -34,8 +40,9 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 ## Files
 
 ```
-index.html  research.html  publications.html  news.html  people.html  join.html
+index.html  research.html  ai.html  publications.html  people.html  news.html  gallery.html  join.html
 data/lab.js            content
+data/gallery.js        gallery photos and captions
 assets/css/style.css   design
 assets/js/site.js      header, footer, lists, filters
 assets/js/demos.js     interactive simulations (canvas, no libraries)

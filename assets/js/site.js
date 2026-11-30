@@ -11,10 +11,10 @@ const helixMark = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3c0 7
 const avatarHelix = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C25 40 45 100 70 60 S100 30 100 30" fill="none" stroke="#3ff0d2" stroke-width="1.5"/><path d="M0 40 C25 80 45 10 70 50 S100 80 100 80" fill="none" stroke="#ff4f6d" stroke-width="1.5"/></svg>`;
 
 /* header */
-const nav = [["index.html","Home"],["research.html","Research"],["publications.html","Publications"],["news.html","News"],["people.html","People"],["join.html","Join us"]];
+const nav = [["index.html","Home"],["research.html","Research"],["ai.html","LifeTwin-AI"],["publications.html","Publications"],["people.html","People"],["news.html","News"],["gallery.html","Gallery"],["join.html","Join us"]];
 const top = document.getElementById("top");
 if (top) top.innerHTML = `<div class="wrap"><a class="brand" href="index.html">${helixMark}<span>${esc(L.site.name)}<small>${esc(L.site.tagline)}</small></span></a>
-<nav class="nav" aria-label="Main">${nav.map(([h,t]) => `<a href="${h}"${h.startsWith(page) ? ' aria-current="page"' : ""}${h==="join.html" ? ' class="cta"' : ""}>${t}</a>`).join("")}</nav></div>`;
+<nav class="nav" aria-label="Main">${nav.map(([h,t]) => `<a href="${h}"${h.startsWith(page) ? ' aria-current="page"' : ""}${h==="join.html" ? ' class="cta"' : h==="ai.html" ? ' class="ai"' : ""}>${t}</a>`).join("")}</nav></div>`;
 
 /* footer */
 const foot = document.getElementById("foot");
@@ -22,7 +22,7 @@ const socials = [["scholar","Google Scholar"],["orcid","ORCID"],["github","GitHu
 if (foot) foot.innerHTML = `<div class="wrap">
 <div><h3>${esc(L.site.name)}</h3><p>${esc(L.site.tagline)}<br>${esc(L.site.institute)}<br>${esc(L.site.city)}</p></div>
 <div><h3>Visit or write</h3><ul><li>${esc(L.site.office)}</li><li><a href="mailto:${esc(L.site.email)}">${esc(L.site.email)}</a></li></ul></div>
-<div><h3>Elsewhere</h3><ul>${socials.length ? socials.map(([k,t]) => `<li><a href="${esc(L.site[k])}">${t}</a></li>`).join("") : `<li><a href="https://www.jnu.ac.in/scis">SCIS, JNU</a></li>`}<li><a href="join.html">Openings</a></li></ul></div>
+<div><h3>Elsewhere</h3><ul>${socials.length ? socials.map(([k,t]) => `<li><a href="${esc(L.site[k])}">${t}</a></li>`).join("") : `<li><a href="https://www.jnu.ac.in/scis">SCIS, JNU</a></li>`}<li><a href="join.html">Openings</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
 <div class="fine">© ${new Date().getFullYear()} ${esc(L.site.name)}. Simulations on this site are simplified teaching models written for the browser.</div></div>`;
 
 /* shared bits */
@@ -113,5 +113,22 @@ if (cp) {
     catch { cp.textContent = "Select and copy"; }
     setTimeout(() => cp.textContent = "Copy address", 2000);
   });
+}
+
+/* GALLERY: photos come from data/gallery.js */
+if (page === "gallery") {
+  const G = window.GALLERY || [], box = document.getElementById("gal");
+  const camera = `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="26" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 12l3-5h10l3 5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`;
+  box.innerHTML = G.map((g, i) => `<figure>${g.src ? `<button data-i="${i}" aria-label="Open photo: ${esc(g.caption)}"><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy"></button>` : `<div class="ph"><div>${camera}Photo to be added</div></div>`}<figcaption>${esc(g.caption)}<small>${esc(g.date ? fmtDate(g.date) : "")}</small></figcaption></figure>`).join("");
+  const shown = G.map((g, i) => g.src ? i : -1).filter(i => i >= 0);
+  const lb = document.getElementById("lb"), im = lb.querySelector("img"), cap = lb.querySelector("p");
+  let cur = 0;
+  const show = i => { cur = i; im.src = G[i].src; im.alt = G[i].caption; cap.textContent = G[i].caption; lb.hidden = false; lb.querySelector(".x").focus(); };
+  const step = d => { const k = shown.indexOf(cur); show(shown[(k + d + shown.length) % shown.length]); };
+  box.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) show(+b.dataset.i); });
+  lb.querySelector(".x").addEventListener("click", () => lb.hidden = true);
+  lb.querySelector(".pv").addEventListener("click", () => step(-1));
+  lb.querySelector(".nx").addEventListener("click", () => step(1));
+  document.addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape") lb.hidden = true; if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
 }
 }

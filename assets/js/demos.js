@@ -41,12 +41,12 @@ if (hero) {
   const crowd = Array.from({ length: 46 }, () => ({ x: rnd(), y: rnd(), r: 3 + rnd() * 9, v: (rnd() - .5) * .0004 }));
   let target = 60;
   const geo = st => {
-    const wide = st.W >= 960;
-    const x0 = wide ? st.W * .67 : -20, x1 = st.W + 20;
-    const R = wide ? Math.min(st.H * .085, 66) : 40;
+    const wide = false, big = st.W >= 460;
+    const x0 = -20, x1 = st.W + 20;
+    const R = Math.max(26, Math.min(st.H * .085, 48));
     const dx = R * .3;
     NB = Math.max(20, Math.round((x1 - x0) / dx));
-    return { x0, x1, cy: wide ? st.H * .24 : 350, R, dx, wide };
+    return { x0, x1, cy: st.H * .79, R, dx, wide, big };
   };
   /* chromatin fibre folding into domains, left of the helix */
   const PN = 72, PD = i => Math.floor(i / 18), PCOL = ["#3ff0d2", "#ff4f6d", "#a78bff", "#ffc83d"];
@@ -94,7 +94,7 @@ if (hero) {
     });
     ctx.restore();
     ctx.font = "500 13px Inter, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.78)";
-    ctx.fillText(g.wide ? "Chromatin: " + phase.toLowerCase() : "Chromatin domains", box[0] + 10, box[1] + 18);
+    ctx.fillText(g.big ? "Chromatin: " + phase.toLowerCase() : "Chromatin domains", box[0] + 10, box[1] + 18);
   };
   /* the nucleus: chromosome territories as confined polymers */
   const TK = 6, TN = 34, TCOL = ["#3ff0d2", "#ff4f6d", "#a78bff", "#ffc83d", "#6cc8ff", "#ff8ad8"];
@@ -120,7 +120,7 @@ if (hero) {
   const pores = Array.from({ length: 30 }, (_, i) => i / 30 * 6.283 + rnd() * .1);
   const layout = (st, g) => {
     if (g.wide) { g.nx = st.W * .17; g.ny = st.H * .23; g.nr = Math.min(st.W * .11, st.H * .155); g.fbox = [st.W * .36, st.H * .07, st.W * .6, st.H * .4]; }
-    else { g.nr = Math.min(st.W * .2, 88); g.nx = 16 + g.nr; g.ny = 40 + g.nr; g.fbox = [st.W * .52, 30, st.W - 12, 250]; }
+    else { g.nr = Math.min(st.W * .2, st.H * .21); g.nx = st.W * .05 + g.nr; g.ny = st.H * .06 + g.nr + 4; g.fbox = [st.W * .53, st.H * .05, st.W - 14, st.H * .54]; }
   };
   const drawNucleus = (ctx, st, g, still) => {
     if (!still) for (let k = 0; k < 2; k++) nstep();
@@ -146,10 +146,10 @@ if (hero) {
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(b[0], b[1], b[2] - b[0], b[3] - b[1], 14) : ctx.rect(b[0], b[1], b[2] - b[0], b[3] - b[1]); ctx.stroke();
     ctx.setLineDash([4, 5]); ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.lineWidth = 1.3; ctx.beginPath();
     if (g.wide) { const mx = b[2], my = (b[1] + b[3]) / 2; ctx.moveTo(mx, my - 20); ctx.lineTo(g.x0 - 6, g.cy - g.R * 1.3); ctx.moveTo(mx, my + 20); ctx.lineTo(g.x0 - 6, g.cy + g.R * 1.3); }
-    else { ctx.moveTo(b[0] + 20, b[3]); ctx.lineTo(16, g.cy - g.R - 40); ctx.moveTo(b[2] - 20, b[3]); ctx.lineTo(st.W - 16, g.cy - g.R - 40); }
+    else { ctx.moveTo(b[0] + 20, b[3]); ctx.lineTo(st.W * .12, g.cy - g.R - 12); ctx.moveTo(b[2] - 20, b[3]); ctx.lineTo(st.W * .9, g.cy - g.R - 38); }
     ctx.stroke(); ctx.setLineDash([]);
     ctx.font = "500 13px Inter, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.85)";
-    const lab = g.wide ? "Genome: ~2 m of DNA in a ~10 µm nucleus" : "Genome in a nucleus";
+    const lab = g.big ? "Genome: ~2 m of DNA in a ~10 µm nucleus" : "Genome in a nucleus";
     ctx.fillText(lab, Math.max(12, nx - nr), ny + nr + 24);
   };
   const axisY = (g, i, t) => g.cy + Math.sin(i * .05 + t * .004) * g.R * .55;
@@ -167,7 +167,7 @@ if (hero) {
     drawNucleus(ctx, st, g, still);
     drawPolymer(ctx, st, g, still);
     ctx.font = "500 13px Inter, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.78)";
-    ctx.fillText(g.wide ? "DNA: a protein searching for its target" : "DNA: a protein searching for its target", g.wide ? g.x0 + 4 : 16, g.cy - g.R - 22);
+    ctx.textAlign = "right"; ctx.fillText(g.big ? "DNA: a protein searching for its target" : "DNA: protein search", st.W - 16, g.cy - g.R - 20); ctx.textAlign = "start";
     /* crowders: background macromolecules */
     for (const c of crowd) {
       if (!still) { c.x += c.v; if (c.x < -.05) c.x = 1.05; if (c.x > 1.05) c.x = -.05; }
@@ -585,5 +585,96 @@ if (rc && rm) {
   $("rh-teth").addEventListener("input", () => { sync(); reset(); });
   $("rh-reset").addEventListener("click", reset);
   sync(); playButton($("rh-play"), sc);
+}
+
+/* ============ 8. MaxEnt inference of a contact map (Gaussian polymer, exact averages) ============ */
+const mmc = document.getElementById("me-maps"), mec = document.getElementById("me-ens");
+if (mmc && mec) {
+  const $ = id => document.getElementById(id);
+  const N = 36, RC2 = 2.2;
+  let St, Sm, lamT, lam, Pt, Pm, Cov, chol, it = 0, conv = [], ens = [], rotE = 0;
+  const inv = A => { /* Gauss-Jordan inverse of an N x N matrix (array of rows) */
+    const n = A.length, M = A.map((r, i) => [...r, ...Array.from({ length: n }, (_, j) => +(i === j))]);
+    for (let c = 0; c < n; c++) {
+      let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+      [M[c], M[p]] = [M[p], M[c]]; const d = M[c][c];
+      for (let j = 0; j < 2 * n; j++) M[c][j] /= d;
+      for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; if (f) for (let j = 0; j < 2 * n; j++) M[r][j] -= f * M[c][j]; }
+    }
+    return M.map(r => r.slice(n));
+  };
+  /* contact probability of every pair for spring couplings L (backbone springs included) */
+  const solve = L => {
+    const K = Array.from({ length: N }, () => new Array(N).fill(0));
+    const add = (i, j, k) => { K[i][i] += k; K[j][j] += k; K[i][j] -= k; K[j][i] -= k; };
+    for (let i = 0; i < N - 1; i++) add(i, i + 1, 1);
+    for (let i = 0; i < N; i++) for (let j = i + 2; j < N; j++) if (L[i][j]) add(i, j, L[i][j]);
+    for (let i = 0; i < N; i++) K[i][i] += 1e-3;
+    const C = inv(K), P = Array.from({ length: N }, () => new Array(N).fill(1)), S2 = Array.from({ length: N }, () => new Array(N).fill(0));
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (i !== j) { const s2 = C[i][i] + C[j][j] - 2 * C[i][j]; P[i][j] = (1 + 2 * s2 / RC2) ** -1.5; S2[i][j] = s2; }
+    return { P, C, S2 };
+  };
+  const cholesky = A => { const L = A.map(r => r.map(() => 0)); for (let i = 0; i < N; i++) for (let j = 0; j <= i; j++) { let s = A[i][j]; for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k]; L[i][j] = i === j ? Math.sqrt(Math.max(s, 1e-9)) : s / L[j][j]; } return L; };
+  const zeros = () => Array.from({ length: N }, () => new Array(N).fill(0));
+  const newTarget = () => {
+    lamT = zeros();
+    const cuts = [0]; let c = 0; while (c < N) { c += 7 + Math.floor(Math.random() * 7); cuts.push(Math.min(c, N)); }
+    for (let k = 0; k < cuts.length - 1; k++) {
+      const a = cuts[k], b = cuts[k + 1], e = .05 + Math.random() * .1;
+      for (let i = a; i < b; i++) for (let j = i + 2; j < b; j++) lamT[i][j] = e;
+      if (b - a > 5 && Math.random() < .8) lamT[a][b - 1] = .9;
+    }
+    { const r = solve(lamT); Pt = r.P; St = r.S2; } restart();
+  };
+  const corr = () => { let xs = [], ys = []; for (let d = 2; d < N - 2; d++) { let mt = 0, mm = 0; for (let i = 0; i + d < N; i++) { mt += Math.log(Pt[i][i + d]); mm += Math.log(Pm[i][i + d]); } mt /= N - d; mm /= N - d; for (let i = 0; i + d < N; i++) { xs.push(Math.log(Pt[i][i + d]) - mt); ys.push(Math.log(Pm[i][i + d]) - mm); } }
+    const mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length; let c = 0, vx = 0, vy = 0; xs.forEach((x, k) => { c += (x - mx) * (ys[k] - my); vx += (x - mx) ** 2; vy += (ys[k] - my) ** 2; }); return c / Math.sqrt(vx * vy); };
+  const update = () => { const r = solve(lam); Pm = r.P; Sm = r.S2; Cov = r.C; chol = cholesky(Cov); };
+  const restart = () => { lam = zeros(); it = 0; conv = []; update(); conv.push(corr()); };
+  const fitStep = () => {
+    for (let i = 0; i < N; i++) for (let j = i + 2; j < N; j++) lam[i][j] = Math.max(0, Math.min(3, lam[i][j] + Math.max(-.02, Math.min(.02, .05 * (Sm[i][j] - St[i][j]) / St[i][j]))));
+    it++; update(); conv.push(corr());
+  };
+  const sample = () => { const z = [0, 1, 2].map(() => Array.from({ length: N }, gauss)); return Array.from({ length: N }, (_, i) => [0, 1, 2].map(d => { let v = 0; for (let k = 0; k <= i; k++) v += chol[i][k] * z[d][k]; return v; })); };
+  newTarget();
+  const heat = (ctx, M, x, y, S, f) => { const c = S / N; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { ctx.fillStyle = f(M[i][j], i, j); ctx.fillRect(x + j * c, y + i * c, c + .5, c + .5); } };
+  const sMaps = stage(mmc, (st, still) => {
+    const { ctx, W, H } = st;
+    if (!still && it < 150 && st.t % 2 === 0) { fitStep(); $("me-it").textContent = it; $("me-r").textContent = conv[conv.length - 1].toFixed(3); }
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    const S = Math.min((W - 40) / 3, H - 64), y = 32, gap = (W - 3 * S) / 4;
+    let lo = 1e9, hi = -1e9; for (let i = 0; i < N; i++) for (let j = i + 2; j < N; j++) { const l = Math.log(Pt[i][j]); lo = Math.min(lo, l); hi = Math.max(hi, l); }
+    const red = v => `rgba(214,30,60,${Math.min(1, Math.max(0, (Math.log(v) - lo) / (hi - lo)))})`;
+    ctx.fillStyle = "#fff"; [0, 1, 2].forEach(k => ctx.fillRect(gap + k * (S + gap), y, S, S));
+    heat(ctx, Pt, gap, y, S, red);
+    heat(ctx, lam, gap * 2 + S, y, S, (v, i, j) => { const u = j > i ? v : lam[j][i]; return `rgba(30,90,220,${Math.min(1, u / .25)})`; });
+    heat(ctx, Pm, gap * 3 + 2 * S, y, S, red);
+    ctx.font = "13px Inter, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.textAlign = "center";
+    const labs = S > 120 ? ["Target contact map", "Inferred interactions λ", "Model contact map"] : ["Target", "Inferred λ", "Model"];
+    labs.forEach((l, k) => ctx.fillText(l, gap + k * (S + gap) + S / 2, y + S + 20));
+    ctx.textAlign = "start";
+  });
+  const sEns = stage(mec, (st, still) => {
+    const { ctx, W, H } = st;
+    if (!still) { rotE += .01; if (st.t % 8 === 0) { ens.push(sample()); if (ens.length > 6) ens.shift(); } }
+    if (!ens.length) ens.push(sample());
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    const cr = Math.cos(rotE), sr = Math.sin(rotE), sc = Math.min(W, H) / 13;
+    ens.forEach((X, e) => {
+      const cx = X.reduce((a, p) => a + p[0], 0) / N, cy = X.reduce((a, p) => a + p[1], 0) / N, cz = X.reduce((a, p) => a + p[2], 0) / N;
+      const P = X.map(p => [W / 2 + ((p[0] - cx) * cr - (p[2] - cz) * sr) * sc, H / 2 - 14 + (p[1] - cy) * sc]);
+      const a = (e + 1) / ens.length, last = e === ens.length - 1;
+      ctx.strokeStyle = last ? "rgba(95,242,214,.95)" : `rgba(160,220,255,${a * .3})`; ctx.lineWidth = last ? 3 : 1.5;
+      ctx.beginPath(); P.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+      if (last) P.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 3.4, 0, 7); ctx.fillStyle = "#5ff2d6"; ctx.fill(); });
+    });
+    { const gx = 14, gh = 34, gy = H - gh - 10, gw = W - 28; ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.lineWidth = 1; ctx.strokeRect(gx, gy, gw, gh); ctx.font = "12.5px Inter, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.fillText("agreement over iterations", gx + 6, gy - 6);
+      ctx.strokeStyle = C.gold; ctx.lineWidth = 2; ctx.beginPath(); conv.forEach((r, k) => { const X = gx + k / 150 * gw, Y = gy + gh - Math.max(0, (r + 1) / 2) * gh; k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.stroke(); }
+  });
+  const play = $("me-play");
+  const sync = () => { play.textContent = sMaps.running ? "Pause" : "Run"; sEns.running = sMaps.running; };
+  play.addEventListener("click", () => { sMaps.running = !sMaps.running; sync(); });
+  $("me-reset").addEventListener("click", () => { restart(); $("me-it").textContent = 0; $("me-r").textContent = conv[0].toFixed(3); sMaps.redraw(); });
+  $("me-new").addEventListener("click", () => { newTarget(); ens = []; $("me-it").textContent = 0; $("me-r").textContent = conv[0].toFixed(3); sMaps.redraw(); });
+  sync(); $("me-r").textContent = conv[0].toFixed(3);
 }
 }

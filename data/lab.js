@@ -95,7 +95,7 @@ window.LAB = {
      date: "YYYY-MM" or "YYYY-MM-DD". Newest first is not required;
      the site sorts by date.                                      */
   news: [
-    { date: "2026-11-29", kind: "Grant", text: "The lab has been awarded a ~₹12 crore grant under the ANRF MAHA AI programme. Two postdoctoral positions are open.", link: "join.html#postdoc" },
+    { date: "2026-11-29", kind: "Grant", text: "LifeTwin-AI, our ₹12.53 crore ANRF MAHA AI project to build a physics-aware digital twin of chromatin, has been funded. Two postdoctoral positions are open.", link: "ai.html" },
     { date: "2026-11-28", kind: "Award", text: "Souraj Das won the JCTC Best Poster Award and Aruneet Binu the JPCB Best Poster Award at the SCIS Silver Jubilee Symposium, JNU." },
     { date: "2026-11-10", kind: "Talk", text: "Arnab spoke on “From Contacts to Chromosome Architecture: Physical Readouts of Genome Folding” at the Integrative Modelling in Biophysics webinar." },
     { date: "2026-10-07", kind: "Talk", text: "Invited talk at Biophysics Today 2.0, Bose Institute, Kolkata." },
@@ -162,7 +162,7 @@ window.LAB = {
   ],
 
   funding: [
-    { agency: "ANRF MAHA AI", title: "AI-integrated multiscale modelling grant (~₹12 crore), with two postdoctoral positions", status: "New" },
+    { agency: "ANRF MAHA AI", title: "LifeTwin-AI: a generative physics-aware AI platform for chromatin structure, gene regulation and disease-state prediction (₹12.53 crore, 36 months; with IIIT Delhi and NCBS)", status: "New" },
     { agency: "DST-SERB CRG", title: "Understanding the structure–function relationship of the eukaryotic genome through a multiscale approach", status: "Ongoing" },
     { agency: "DBT", title: "Unravelling the molecular basis of protein–ssDNA interactions through combined computational and experimental approaches", status: "Ongoing" },
     { agency: "DST-SERB CRG", title: "Invading nucleosome: how cells recruit proteins at target DNA sites", status: "Completed" },
