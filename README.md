@@ -1,4 +1,4 @@
-# Bhattacherjee Lab website
+# Bhattacherjee Group @ JNU website
 
 A static website for GitHub Pages. Plain HTML, CSS and JavaScript: no build step, no Jekyll, nothing to install.
 

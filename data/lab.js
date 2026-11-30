@@ -14,7 +14,7 @@
 window.LAB = {
 
   site: {
-    name: "Bhattacherjee Lab",
+    name: "Bhattacherjee Group @ JNU",
     tagline: "Computational Molecular Biophysics",
     institute: "School of Computational & Integrative Sciences, Jawaharlal Nehru University",
     city: "New Delhi 110067, India",

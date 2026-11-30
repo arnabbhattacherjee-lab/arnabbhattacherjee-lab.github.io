@@ -13,7 +13,7 @@ const avatarHelix = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-
 /* header */
 const nav = [["index.html","Home"],["research.html","Research"],["publications.html","Publications"],["people.html","People"],["news.html","News"],["gallery.html","Gallery"],["join.html","Join us"]];
 const top = document.getElementById("top");
-if (top) top.innerHTML = `<div class="wrap"><a class="brand" href="index.html">${helixMark}<span>${esc(L.site.name)}<small>${esc(L.site.tagline)}</small></span></a>
+if (top) top.innerHTML = `<div class="wrap"><a class="brand" href="index.html"><img src="assets/img/logo-192.png" alt="Bhattacherjee Group logo" width="46" height="46"><span>${esc(L.site.name)}<small>${esc(L.site.tagline)}</small></span></a>
 <nav class="nav" aria-label="Main">${nav.map(([h,t]) => `<a href="${h}"${h.startsWith(page) ? ' aria-current="page"' : ""}${h==="join.html" ? ' class="cta"' : ""}>${t}</a>`).join("")}</nav></div>`;
 
 /* footer */
