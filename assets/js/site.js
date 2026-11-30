@@ -39,9 +39,6 @@ const pubHTML = p => `<article class="pub"><div class="t">${esc(p.t)}${p.note ? 
 /* HOME */
 if (page === "index") {
   const s = id => document.getElementById(id);
-  s("n-pubs").textContent = L.pubs.length;
-  s("n-phd").textContent = L.alumni.filter(a => /PhD \d/.test(a.was)).length;
-  s("n-team").textContent = L.people.length;
   s("home-news").innerHTML = newsItems.slice(0,5).map(newsLi).join("");
   const hl = L.pubs.filter(p => p.y >= Math.max(...L.pubs.map(q => q.y)) - 1).slice(0,4);
   s("home-pubs").innerHTML = hl.map(pubHTML).join("");

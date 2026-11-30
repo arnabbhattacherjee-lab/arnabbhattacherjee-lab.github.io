@@ -102,12 +102,6 @@ figure{margin:0}
 .phead canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
 
 /* figures row */
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
-.figs div{background:var(--bg);padding:20px max(2vw,16px)}
-.figs b{display:block;font:600 clamp(28px,3.2vw,40px)/1 Sora,Inter,sans-serif;letter-spacing:-.02em;color:var(--blue-ink)}
-.figs div:nth-child(2) b{color:var(--coral-ink)}
-.figs div:nth-child(3) b{color:light-dark(#0b8f7a,#3ff0d2)}
-.figs span{font-size:14.5px;color:var(--muted)}
 
 /* grids and theme cards */
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
