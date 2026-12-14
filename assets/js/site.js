@@ -77,10 +77,6 @@ if (page === "publications") {
   q.addEventListener("input", draw);
   const h = location.hash.slice(1); if (TAGS[h]) tag = h;
   draw();
-  /* journal tally */
-  const tally = {}; L.pubs.forEach(p => { const j = p.j.replace(/^Book chapter.*/, "Book chapters"); tally[j] = (tally[j]||0) + 1; });
-  const top5 = Object.entries(tally).sort((a,b) => b[1]-a[1]).slice(0,6), mx = top5[0][1];
-  document.getElementById("pub-bars").innerHTML = top5.map(([j,n]) => `<div class="bar"><span>${esc(j)}</span><i style="width:${n/mx*100}%"></i><b>${n}</b></div>`).join("");
 }
 
 /* PEOPLE */
