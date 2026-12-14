@@ -29,7 +29,7 @@ window.LAB = {
   pi: {
     name: "Arnab Bhattacherjee",
     role: "Associate Professor",
-    photo: "", // e.g. "assets/img/people/arnab.jpg"
+    photo: "assets/img/people/arnab.jpg",
     bio: [
       "Arnab Bhattacherjee leads a research group at the interface of theoretical biophysics, molecular simulation and genome biology. The group builds multiscale physical and AI-integrated models that connect Hi-C and Micro-C data with nucleosome dynamics and protein–DNA interactions.",
       "Arnab earned a PhD in Chemistry from the University of Delhi (2010) with Prof. Parbati Biswas, working on the statistical theory of designing evolutionarily fit protein sequences. Postdoctoral work followed in the Theoretical Physics Division at Lund University (2011–2013) and at the Weizmann Institute of Science (2013–2014). After a year as DST INSPIRE Faculty at IIIT Delhi, Arnab joined JNU in 2015 and has been Associate Professor since 2020."
@@ -58,20 +58,21 @@ window.LAB = {
   /* ---------------- PEOPLE ----------------
      photo: leave "" to show initials, or give a path like
      "assets/img/people/rahul.jpg"                           */
+  // group: "phd" or "msc" (M.Sc/Project students)
   people: [
-    { name: "Rahul Mittal", role: "PhD scholar (thesis submitted)", from: "M.Sc. Physics, IIT Mandi",
+    { group: "phd", name: "Rahul Mittal", role: "PhD scholar (thesis submitted)", from: "M.Sc. Physics, IIT Mandi",
       topic: "Experimentally informed polymer models of high-resolution genome organisation", photo: "" },
-    { name: "Kavana Priyadarshini K.", role: "PhD scholar", from: "M.Sc. Computational Biology, SCIS, JNU",
+    { group: "phd", name: "Kavana Priyadarshini K.", role: "PhD scholar", from: "M.Sc. Computational Biology, SCIS, JNU",
       topic: "Graph and entropy measures of chromatin structure from Hi-C", photo: "" },
-    { name: "Shrawan Kumar Choudhary", role: "PhD scholar", from: "M.Sc. Biotechnology, IIT Bombay",
+    { group: "phd", name: "Shrawan Kumar Choudhary", role: "PhD scholar", from: "M.Sc. Biotechnology, IIT Bombay",
       topic: "DNA shape, mechanics and rotation-coupled sliding of DNA-binding proteins", photo: "" },
-    { name: "Gargi Gautam", role: "PhD scholar", from: "M.Sc. Microbiology, Central University of Rajasthan",
+    { group: "phd", name: "Gargi Gautam", role: "PhD scholar", from: "M.Sc. Microbiology, Central University of Rajasthan",
       topic: "Energy landscapes of DNA and chromatin", photo: "" },
-    { name: "Souraj Das", role: "PhD scholar", from: "M.Sc. Integrative Sciences, SCIS, JNU",
+    { group: "phd", name: "Souraj Das", role: "PhD scholar", from: "M.Sc. Integrative Sciences, SCIS, JNU",
       topic: "3D genome connectivity across cellular differentiation", photo: "" },
-    { name: "Trisha Majumdar", role: "PhD scholar", from: "M.Sc. Integrative Sciences, SCIS, JNU",
+    { group: "phd", name: "Trisha Majumdar", role: "PhD scholar", from: "M.Sc. Integrative Sciences, SCIS, JNU",
       topic: "", photo: "" },
-    { name: "Aruneet Binu", role: "M.Sc. dissertation student", from: "SCIS, JNU",
+    { group: "msc", name: "Aruneet Binu", role: "M.Sc. dissertation student", from: "SCIS, JNU",
       topic: "Nonlinear dynamical signatures of DNA lesions", photo: "" }
   ],
 

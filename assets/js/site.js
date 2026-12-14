@@ -87,7 +87,9 @@ if (page === "people") {
 <div class="grid2" style="margin-top:20px"><div><h3>Career</h3><ul class="kv">${P.career.map(([y,t]) => `<li><span class="date">${esc(y)}</span><span>${esc(t)}</span></li>`).join("")}</ul></div>
 <div><h3>Honours</h3><ul class="kv">${P.honours.map(([y,t]) => `<li><span class="date">${esc(y)}</span><span>${esc(t)}</span></li>`).join("")}</ul></div></div>
 <p class="muted" style="margin-top:18px;font-size:15px">${esc(P.service)}</p></div>`;
-  document.getElementById("team").innerHTML = L.people.map(p => `<div class="person">${av(p)}<h3>${esc(p.name)}</h3><div class="r">${esc(p.role)}</div><p>${esc(p.from)}</p>${p.topic ? `<p>${esc(p.topic)}</p>` : ""}</div>`).join("");
+  const card = p => `<div class="person">${av(p)}<h3>${esc(p.name)}</h3><div class="r">${esc(p.role)}</div><p>${esc(p.from)}</p>${p.topic ? `<p>${esc(p.topic)}</p>` : ""}</div>`;
+  document.getElementById("team-phd").innerHTML = L.people.filter(p => p.group !== "msc").map(card).join("");
+  document.getElementById("team-msc").innerHTML = L.people.filter(p => p.group === "msc").map(card).join("");
   document.getElementById("alumni").innerHTML = L.alumni.map(a => `<tr><td>${esc(a.name)}</td><td>${esc(a.was)}</td><td>${esc(a.now)}</td></tr>`).join("");
 }
 

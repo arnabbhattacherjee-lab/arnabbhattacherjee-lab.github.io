@@ -272,3 +272,4 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 @media(max-width:900px){.welcome .wrap{grid-template-columns:minmax(0,1fr)}.wfig{order:-1}.wfig canvas{aspect-ratio:1}}
 .brand img{width:46px;height:46px;flex:none;border-radius:50%}
 @media(max-width:420px){.brand{font-size:16px}.brand img{width:38px;height:38px}}
+.tgroup{margin:26px 0 14px;font-size:20px;color:var(--blue-ink)}
